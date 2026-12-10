@@ -2,59 +2,59 @@ class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums)
     {
+        sort(nums.begin() ,  nums.end());
+        
 
         vector<vector<int>> ans;
 
-        sort(nums.begin(),nums.end());
 
-
-        for(int k = 0; k< nums.size()-1; k++)
+        for(int i = 0 ; i<nums.size() ; i++)
         {
-            int n1 = nums[k];
-            int sum = 0 - (n1);
+            int sum = 0 - (nums[i]);
 
-            int i = k +1;
+            int j = i+1;
 
-            int j = nums.size() -1;
+            int k = nums.size() - 1;
 
-            while(i < j)
+            while(j<k)
             {
-                int currSum = nums[i] + nums[j];
+                int currSum = nums[j] + nums[k];
 
                 if(currSum == sum)
                 {
-                    ans.push_back({nums[i],nums[j],nums[k]});
-                    do
-                    {
-                        i++;
-                    }while(i < j and nums[i] == nums[i-1]);
+                    ans.push_back({nums[i] , nums[j] , nums[k]});
 
                     do
                     {
-                        j--;
-                    }while(j>i and nums[j] == nums[j+1]);
+                        j++;
+                    }while(j<k and nums[j] == nums[j-1]);
+                    do
+                    {
+                        k--;
+                    }while(j<k and nums[k] == nums[k+1]);
                     
                 }
 
-                else if(currSum < sum)
+                else if(currSum > sum)
                 {
-                    i++;
-                }
+                    k--;
 
+                }
                 else
                 {
-                    j--;
+                    j++;
                 }
             }
 
-            while(k<nums.size()-1 and nums[k] == nums[k+1])
-                k++;
+            while(i<nums.size()-1 and nums[i] == nums[i+1])
+                i++;
+
 
 
         }
 
-        return ans;
 
+        return ans;
         
     }
 };
