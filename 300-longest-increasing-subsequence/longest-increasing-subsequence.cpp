@@ -1,26 +1,26 @@
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
 class Solution {
 public:
+    int lengthOfLIS(vector<int>& nums) {
+        vector<int> tails;
+        
+        for (int num : nums) {
     
-    int help(int ind , int prev ,vector<int>& arr,vector<vector<int>> &dp)
-    {
-        if(ind == arr.size())
-            return 0;
+            auto it = lower_bound(tails.begin(), tails.end(), num);
             
-        if(dp[ind][prev+1] != -1){
-            return dp[ind][prev+1];
+            if (it == tails.end())
+            {
+               tails.push_back(num);
+            }
+            else {
+               *it = num;
+            }
         }
         
-        int nottake = help(ind+1,prev,arr,dp);
-        int take =0;
-        if(prev==-1 || arr[ind]>arr[prev]){
-            take = 1+help(ind+1,ind,arr,dp);
-        }
-        return dp[ind][prev+1]=max(nottake,take);
+        return tails.size();
     }
-    int lengthOfLIS(vector<int>& nums)
-    {
-        int n = nums.size();
-        vector<vector<int>> dp(n+1,vector<int>(n+1,-1));
-        return help(0,-1,nums,dp);
-	}
 };
