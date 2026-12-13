@@ -1,28 +1,18 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
+
 class Solution {
+    int ans = INT_MIN;
+
+    int helper(TreeNode* root) {
+        if (!root) return 0;
+        int ls = max(0, helper(root->left));
+        int rs = max(0, helper(root->right));
+        ans = max(ans, ls + rs + root->val);
+        return root->val + max(ls, rs);
+    }
+
 public:
     int maxPathSum(TreeNode* root) {
-        if(root == nullptr) return 0;
-        int ans = INT_MIN;
-        helper(root,ans);
+        helper(root);
         return ans;
-    }
-    int helper(TreeNode* root,int &ans) {
-        if(root == nullptr)
-            return 0;
-        int ls = max(0,helper(root->left,ans));
-        int rs = max( 0,helper(root->right,ans));
-        ans = max(ans,ls+rs+root->val);
-        return root->val + max(ls,rs);
     }
 };
