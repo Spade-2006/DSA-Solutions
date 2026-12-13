@@ -26,8 +26,8 @@ public:
         }
         
 
-        int ins = 1 + solve(w1,w2 , i+1 , j , dp);
-        int del = 1 + solve(w1,w2,i,j+1 , dp);
+        int del = 1 + solve(w1,w2 , i+1 , j , dp);
+        int ins = 1 + solve(w1,w2,i,j+1 , dp);
         int rep = 1 + solve(w1,w2,i+1,j+1 , dp);
 
 
