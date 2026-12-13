@@ -1,34 +1,25 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-
-        if(s.length()==0)
-            return 0;
-        if(s.length()==1)
-            return 1;
+        // Store the last seen index of each ASCII character, initialized to -1
+        int lastSeen[128];
+        fill(begin(lastSeen), end(lastSeen), -1);
         
-
-         int i = 0 , j = 0 ,ml = 0;
-
-        unordered_map<char,int> mp;
-
-        while(i<s.length() && j < s.length())
-        {
-            if(mp[s[i]]>0)
-            {
-                mp[s[j]]--;
-                j++;
-                
+        int maxLen = 0;
+        int left = 0;
+        
+        for (int right = 0; right < s.size(); ++right) {
+            char current = s[right];
+            
+            // If current char was seen inside the current window, jump 'left' past it
+            if (lastSeen[current] >= left) {
+                left = lastSeen[current] + 1;
             }
-            else
-            {
-                mp[s[i]]++;
-                i++;
-                ml = max(ml,i-j);
-            }
+            
+            lastSeen[current] = right;
+            maxLen = max(maxLen, right - left + 1);
         }
-
-        return ml;
         
+        return maxLen;
     }
 };
