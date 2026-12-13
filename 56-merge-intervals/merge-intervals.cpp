@@ -4,23 +4,21 @@ public:
     {
         sort(arr.begin(), arr.end());
         vector<vector<int>> ans;
+        ans.reserve(arr.size());
         
-        for (int i = 1; i < arr.size(); i++)
+        ans.push_back(arr[0]);
+        
+        for (int i = 1; i < arr.size(); i++) 
         {
-            vector<int> prev = arr[i-1];
-            vector<int> curr = arr[i];
-            while (i < arr.size() and prev[1] >= curr[0])
+            if (ans.back()[1] >= arr[i][0]) 
             {
-                prev[1] = max(prev[1], curr[1]);
-                i++;
-                if (i < arr.size()) curr = arr[i];
+                ans.back()[1] = max(ans.back()[1], arr[i][1]);
+            } 
+            else 
+            {
+                ans.push_back(arr[i]);
             }
-            ans.push_back(prev);
-
-            if (i == arr.size())
-                return ans;
         }
-        ans.push_back(arr[arr.size() - 1]);
         return ans;
     }
 };
